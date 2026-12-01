@@ -77,7 +77,13 @@
   .privacy{font-size:12px;color:var(--muted);text-align:center;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px}
   .thanks{display:none;text-align:center;padding:30px 0}
   .thanks h3{color:var(--gold);font-size:22px;margin-bottom:10px}
-  .err{display:none;color:var(--red);font-size:13px;text-align:center;margin-top:10px}
+  .thanks p{margin-bottom:20px}
+  .btn-whatsapp{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 28px;border:none;border-radius:999px;background:#25D366;color:#fff;font-family:var(--font-head);font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px 30px rgba(37,211,102,.45);transition:transform .15s ease;animation:wa-beat 1.6s ease-in-out infinite}
+  .btn-whatsapp::before{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid #25D366;animation:wa-ring 1.6s ease-out infinite}
+  .btn-whatsapp:hover{transform:translateY(-2px)}
+  .btn-whatsapp svg{width:22px;height:22px;flex-shrink:0}
+  @keyframes wa-beat{0%,100%{box-shadow:0 10px 26px rgba(37,211,102,.4),0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:0 10px 34px rgba(37,211,102,.7),0 0 0 10px rgba(37,211,102,0)}}
+  @keyframes wa-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
 
   /* Benefits */
   .section-cream{background:var(--cream);padding:70px 0}
@@ -130,7 +136,33 @@
     .countdown{grid-template-columns:repeat(4,56px)}
   }
   @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+
+  /* Consentimiento + antispam */
+  .field-check{display:flex;align-items:flex-start;gap:10px;margin:4px 0 16px}
+  .field-check input[type="checkbox"]{width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:var(--gold)}
+  .field-check label{font-size:12.5px;color:var(--muted);line-height:1.5;font-weight:500}
+  .field-hint{font-size:11.5px;color:var(--muted);margin-top:6px}
+  .antispam{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .err{display:none;color:var(--red);font-size:13px;text-align:center;margin-top:10px}
+  .err.inline{text-align:left;margin:-6px 0 14px}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '29050515371287787');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=29050515371287787&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -172,7 +204,7 @@
         <h2>Reserva tu lugar gratis</h2>
         <p class="sub">Te mandamos el acceso y los recordatorios por WhatsApp.</p>
 
-        <form id="formWebinarVexPro">
+        <form id="formWebinarVexPro" novalidate>
           <div class="field">
             <label>Nombre completo</label>
             <input type="text" name="nombre" required>
@@ -183,14 +215,28 @@
           </div>
           <div class="field">
             <label>Teléfono / WhatsApp</label>
-            <input type="tel" name="telefono" required>
+            <input type="tel" name="telefono" placeholder="+57 300 123 4567" required>
+            <div class="field-hint">Escríbelo con el indicativo de tu país (ej. +57 para Colombia).</div>
           </div>
+
+          <input type="text" name="empresa_web" class="antispam" tabindex="-1" autocomplete="off" aria-hidden="true" value="">
+
+          <div class="field-check">
+            <input type="checkbox" id="consentimiento" name="consentimiento" required>
+            <label for="consentimiento">Acepto que Vex Pro y Academia de Trading me contacten por WhatsApp y correo sobre este webinar y contenido relacionado.</label>
+          </div>
+          <p id="mensajeErrorConsentimiento" class="err inline">Debes aceptar que te contactemos para poder registrarte.</p>
+
           <button type="submit" id="btnEnviarRegistro" class="btn-gold">Reservar mi lugar gratis →</button>
         </form>
 
         <div id="mensajeGracias" class="thanks">
           <h3>¡Registro exitoso!</h3>
           <p>Revisa tu WhatsApp y tu correo para los detalles de acceso al webinar.</p>
+          <a href="https://chat.whatsapp.com/GD2DJxqxf7cGNVnyqiswk2" target="_blank" rel="noopener" class="btn-whatsapp" id="btnUnirseWhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.73-.85-2-.95-.27-.1-.47-.15-.67.15-.2.3-.77.95-.94 1.15-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.47 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.73-.71 1.98-1.39.24-.68.24-1.27.17-1.39-.07-.12-.27-.2-.57-.35z"/><path d="M12.05 2C6.5 2 2 6.47 2 11.98c0 1.84.5 3.63 1.46 5.2L2 22l4.95-1.3a10.07 10.07 0 0 0 5.1 1.37h.01c5.54 0 10.04-4.47 10.04-9.98C22 6.47 17.5 2 12.05 2zm0 18.26h-.01a8.3 8.3 0 0 1-4.24-1.16l-.3-.18-3.02.79.81-2.93-.2-.3a8.23 8.23 0 0 1-1.27-4.5c0-4.56 3.73-8.27 8.33-8.27 2.23 0 4.32.87 5.89 2.44a8.2 8.2 0 0 1 2.44 5.84c0 4.56-3.74 8.27-8.33 8.27z"/></svg>
+            Unirme al grupo de WhatsApp
+          </a>
         </div>
         <p id="mensajeErrorForm" class="err">Hubo un error al enviar tu registro. Inténtalo de nuevo.</p>
 
@@ -291,56 +337,118 @@
 
 <script>
 (function(){
-  // --- Meta Pixel (Facebook Ads) ---
-  // ID de pixel detectado en la página original: 1051282084480523
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1051282084480523');
-  fbq('track', 'PageView');
-  // --- Fin Meta Pixel ---
-
-  // Reemplaza esta URL por la de TU propia implementación de Google Apps Script
-  var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2oQq2ff4KqKE5f1MGb6HgZaDSoIishKKlQZAxCG0yR5W93Oro77NKJr3J2keIBeMA/exec";
+  // --- Endpoint de producción: nunca uses una URL con "/webhook-test/" ---
+  var WEBHOOK_URL = "https://automation.vexsolutions.app/webhook/webinar-vexpro-registro";
 
   var form = document.getElementById('formWebinarVexPro');
   var btn = document.getElementById('btnEnviarRegistro');
   var gracias = document.getElementById('mensajeGracias');
   var errorMsg = document.getElementById('mensajeErrorForm');
+  var errorConsentimiento = document.getElementById('mensajeErrorConsentimiento');
+  var checkConsentimiento = document.getElementById('consentimiento');
+  var BTN_TEXTO_DEFAULT = 'Reservar mi lugar gratis →';
+
+  // --- Captura y persistencia de UTM / fbclid ---
+  function leerParametrosUTM(){
+    var params = new URLSearchParams(window.location.search);
+    var claves = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+    var utm = {};
+    var huboNuevo = false;
+
+    claves.forEach(function(clave){
+      var valor = params.get(clave);
+      if (valor){ utm[clave] = valor; huboNuevo = true; }
+    });
+
+    var guardado = {};
+    try {
+      var raw = sessionStorage.getItem('vx_utm');
+      if (raw) guardado = JSON.parse(raw) || {};
+    } catch(e){ guardado = {}; }
+
+    claves.forEach(function(clave){
+      if (!utm[clave] && guardado[clave]) utm[clave] = guardado[clave];
+      if (!utm[clave]) utm[clave] = "";
+    });
+
+    if (huboNuevo) {
+      try { sessionStorage.setItem('vx_utm', JSON.stringify(utm)); } catch(e){}
+    }
+
+    return utm;
+  }
+
+  var utmActual = leerParametrosUTM();
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
     errorMsg.style.display = 'none';
-    btn.disabled = true;
-    btn.textContent = 'Enviando...';
+    errorConsentimiento.style.display = 'none';
+
+    if (!checkConsentimiento.checked){
+      errorConsentimiento.style.display = 'block';
+      return;
+    }
 
     var formData = new FormData(form);
-    var params = new URLSearchParams();
-    formData.forEach(function(value, key){ params.append(key, value); });
+    var payload = {
+      nombre_completo: (formData.get('nombre') || '').toString().trim(),
+      whatsapp: (formData.get('telefono') || '').toString().trim(),
+      email: (formData.get('correo') || '').toString().trim(),
+      consentimiento: checkConsentimiento.checked,
+      pagina: window.location.href,
+      utm: utmActual,
+      empresa_web: (formData.get('empresa_web') || '').toString()
+    };
 
-    fetch(APPS_SCRIPT_URL, {
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+
+    fetch(WEBHOOK_URL, {
       method: 'POST',
-      mode: 'no-cors',
-      body: params
-    }).then(function(){
-      form.style.display = 'none';
-      gracias.style.display = 'block';
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(resp){
+      return resp.json().catch(function(){ return {}; }).then(function(data){
+        return { status: resp.status, ok: resp.ok, data: data };
+      });
+    }).then(function(resultado){
+      if (resultado.status === 200 && resultado.data && resultado.data.ok === true){
+        form.reset();
+        form.style.display = 'none';
+        gracias.style.display = 'block';
 
-      fbq('track', 'Lead', { content_name: 'Webinar VexPro' });
+        if (window.fbq) fbq('track', 'Lead', { content_name: 'Webinar Vex Pro' });
+        return;
+      }
 
-      // Si prefieres redirigir a tu propia página de agradecimiento:
-      // window.location.href = "https://tudominio.com/webinar/registro-exitoso";
-    }).catch(function(){
+      if (resultado.status === 400 && resultado.data && resultado.data.ok === false){
+        errorMsg.textContent = resultado.data.error || 'Revisa los datos ingresados e inténtalo de nuevo.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      errorMsg.textContent = 'Hubo un error al enviar tu registro. Inténtalo de nuevo.';
       errorMsg.style.display = 'block';
+    }).catch(function(){
+      errorMsg.textContent = 'Hubo un error al enviar tu registro. Inténtalo de nuevo.';
+      errorMsg.style.display = 'block';
+    }).finally(function(){
       btn.disabled = false;
-      btn.textContent = 'Reservar mi lugar gratis →';
+      btn.textContent = BTN_TEXTO_DEFAULT;
     });
   });
+
+  checkConsentimiento.addEventListener('change', function(){
+    if (checkConsentimiento.checked) errorConsentimiento.style.display = 'none';
+  });
+
+  var btnWhatsApp = document.getElementById('btnUnirseWhatsApp');
+  if (btnWhatsApp) {
+    btnWhatsApp.addEventListener('click', function(){
+      if (window.fbq) fbq('track', 'Contact', { content_name: 'Unirme Grupo WhatsApp' });
+    });
+  }
 })();
 </script>
 
